@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Summary Translator</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 15px;
+      width: 450px;
+      height: auto;
+    }
+    textarea, select, button {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    textarea {
+      height: 120px;
+    }
+    #output, #clauses, #score, #alert, #summary {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      background-color: #f9f9f9;
+    }
+    ul#summary {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+    #loading {
+      font-weight: bold;
+      color: #444;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Privacy Summary (Auto Extracted)</h3>
+  <textarea id="inputText" placeholder="Loading summary..."></textarea>
+
+  <h3>Select Clauses to Avoid</h3>
+  <div id="avoidOptions" style="margin-bottom: 10px;">
+    <label><input type="checkbox" value="Data Sharing"> Data Sharing</label><br>
+    <label><input type="checkbox" value="Usage Collection"> Usage Collection</label><br>
+    <label><input type="checkbox" value="Third-Party Access"> Third-Party Access</label><br>
+    <label><input type="checkbox" value="Location Storage"> Location Storage</label><br>
+    <label><input type="checkbox" value="Activity Tracking"> Activity Tracking</label><br>
+    <label><input type="checkbox" value="Personal Info"> Personal Info</label><br>
+    <label><input type="checkbox" value="Advertising"> Advertising</label>
+  </div>
+
+  <select id="languageSelect">
+    <option value="en">English</option>
+    <option value="ta">Tamil</option>
+  </select>
+
+  <button id="translateBtn">Analyze & Translate</button>
+
+  <div id="loading" style="display:none;">⏳ Processing...</div>
+
+  <h3>3-Point Summary</h3>
+  <ul id="summary"></ul>
+
+  <ul id="clauseDefinitions"></ul>
+
+  <h3>Detected Clauses</h3>
+  <div id="clauses"></div>
+
+  <h3>Risk Score</h3>
+  <div id="score"></div>
+
+  <h3>Alert</h3>
+  <div id="alert"></div>
+
+  <h3>Translated Summary</h3>
+  <div id="output"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
